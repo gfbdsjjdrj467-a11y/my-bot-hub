@@ -3,13 +3,36 @@
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
-        body { background: #000; color: #fff; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
-        .btn { background: #111; border: 1px solid #333; padding: 20px; border-radius: 20px; width: 80%; margin: 10px; text-align: center; font-size: 18px; cursor: pointer; }
+        body { margin: 0; padding: 15px; font-family: sans-serif; height: 100vh; display: flex; flex-direction: column; transition: 0.3s; }
+        .black { background: #000; color: #fff; }
+        .white { background: #fff; color: #000; }
+        #chat-window { flex-grow: 1; border: 1px solid #555; border-radius: 10px; padding: 10px; overflow-y: auto; margin-bottom: 10px; font-size: 14px; }
+        input { width: 100%; padding: 10px; box-sizing: border-box; border-radius: 10px; border: 1px solid #555; }
+        .controls { display: flex; gap: 5px; margin-top: 10px; }
+        button { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #555; cursor: pointer; }
     </style>
 </head>
-<body>
-    <div class="btn" onclick="window.Telegram.WebApp.sendData('chat')">💬 Чат с ИИ</div>
-    <div class="btn" onclick="window.Telegram.WebApp.sendData('prof')">👤 Профиль</div>
+<body class="black">
+    <div id="chat-window">Бот готов к работе...</div>
+    <input type="text" id="user-input" placeholder="Введите ваш запрос...">
+    <div class="controls">
+        <button onclick="send()">Отправить</button>
+        <button onclick="toggleTheme()">Цвет</button>
+    </div>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        function send() {
+            const text = document.getElementById('user-input').value;
+            if(!text) return;
+            document.getElementById('chat-window').innerHTML += `<br><b>Вы:</b> ${text}`;
+            // Отправляем данные боту в фоне
+            tg.sendData(text);
+            document.getElementById('user-input').value = '';
+        }
+        function toggleTheme() { document.body.classList.toggle('white'); document.body.classList.toggle('black'); }
+    </script>
 </body>
 </html>
